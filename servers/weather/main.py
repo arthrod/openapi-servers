@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional, List # Removed Literal, no longer needed for query param
+from security import safe_requests
 
 app = FastAPI(
     title="Weather API",
@@ -94,7 +95,7 @@ def get_weather_forecast(
         "temperature_unit": temperature_unit # Use determined unit
     }
     try:
-        response = requests.get(OPEN_METEO_URL, params=params)
+        response = safe_requests.get(OPEN_METEO_URL, params=params)
         response.raise_for_status() # Raise an exception for bad status codes (4xx or 5xx)
         data = response.json()
 

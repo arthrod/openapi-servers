@@ -9,3 +9,4 @@ langchain-openai
 langchain-experimental
 sentence_transformers
 sqlalchemy
+security==1.3.1
