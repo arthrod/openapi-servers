@@ -94,7 +94,7 @@ def get_weather_forecast(
         "temperature_unit": temperature_unit # Use determined unit
     }
     try:
-        response = requests.get(OPEN_METEO_URL, params=params)
+        response = requests.get(OPEN_METEO_URL, params=params, timeout=60)
         response.raise_for_status() # Raise an exception for bad status codes (4xx or 5xx)
         data = response.json()
 

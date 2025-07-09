@@ -38,7 +38,7 @@ class TextSummarizer(BaseSummarizer):
             }
         }
         url = MODEL_URL + '/api/generate'
-        result = requests.post(url=url, json=payload)
+        result = requests.post(url=url, json=payload, timeout=60)
         if result.status_code == 200:
             json_data = result.json()
             if 'response' in json_data:
